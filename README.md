@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DoctoCars — Frontend
 
-## Getting Started
+Interface web du projet **DoctoCars** : une plateforme qui met en relation un conducteur en panne avec un mécanicien indépendant qui se déplace à domicile ou sur le lieu de travail.
 
-First, run the development server:
+Ce dépôt contient le frontend. Le backend est dans [doctocars-backend](https://github.com/Chris2ccnd/doctocars-backend).
+
+## Pages
+
+| Page | Chemin | Rôle |
+|---|---|---|
+| Accueil | `/` | Présentation et choix du profil |
+| Conducteur | `/client` | Assistant de demande de dépannage en plusieurs étapes |
+| Garagiste | `/garagiste` | Tableau de bord pro : demandes en attente et bouton « Accepter » |
+
+L'assistant conducteur (`components/Wizard.tsx`) demande le type de panne, la description, le lieu (ville ou code postal) et le véhicule (plaque ou saisie manuelle), envoie la demande à l'API, puis affiche les mécaniciens disponibles les plus proches.
+
+## Stack technique
+
+- [Next.js](https://nextjs.org/) 16 (App Router)
+- React 18 et TypeScript
+- ESLint
+
+## Lancer le projet
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir ensuite `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Le frontend appelle l'API déployée sur Render :
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`https://doctocars-backend-1.onrender.com`
 
-## Learn More
+## Limites connues
 
-To learn more about Next.js, take a look at the following resources:
+- L'identifiant du garagiste connecté est fixé à `1` dans la page garagiste (pas encore de connexion réelle).
+- La lecture de plaque utilise la simulation SIV du backend.
+- Le dossier `src/` contient encore les fichiers du modèle de départ de Next.js et peut être supprimé.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Licence
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ce projet est publié sous licence [MIT](LICENSE).
